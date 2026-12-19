@@ -1,0 +1,25 @@
+---
+title: "Super Password"
+description: "Store credentials in encrypted vaults. Use the CLI to pass selected values to your applications and CI jobs."
+template: "splash"
+hero: {"title": "Super Password", "tagline": "Store credentials in encrypted vaults. Use the CLI to pass selected values to your applications and CI jobs.", "image": {"html": "<img src=\"/docs/hero.svg\" alt=\"\" width=\"640\" height=\"580\" />"}, "actions": [{"text": "Install the CLI", "link": "/docs/install/", "variant": "primary"}, {"text": "Set up CI", "link": "/docs/ci/", "variant": "secondary"}]}
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+<CardGrid>
+<LinkCard title="Authentication and Access" href="/docs/auth/" />
+<LinkCard title="Read, inject and run" href="/docs/commands/" />
+<LinkCard title="Migrate from op" href="/docs/migration/" />
+<LinkCard title="Self-host the server" href="/docs/hosting/" />
+<LinkCard title="Upgrade and roll back" href="/docs/upgrade/" />
+<LinkCard title="Security model" href="/docs/security/" />
+</CardGrid>
+
+<nav class="sp-languages" aria-label="Language">
+  <a href="/docs/" lang="en">English</a>
+  <a href="/docs/es/" lang="es">Español</a>
+  <a href="/docs/zh-tw/" lang="zh-TW">繁體中文</a>
+  <a href="/docs/fr/" lang="fr">Français</a>
+  <a href="/docs/de/" lang="de">Deutsch</a>
+</nav>

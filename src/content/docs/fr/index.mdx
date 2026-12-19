@@ -1,0 +1,25 @@
+---
+title: "Super Password"
+description: "Conservez vos identifiants dans des coffres chiffrés. Transmettez les valeurs utiles à chaque tâche avec la CLI."
+template: "splash"
+hero: {"title": "Super Password", "tagline": "Conservez vos identifiants dans des coffres chiffrés. Transmettez les valeurs utiles à chaque tâche avec la CLI.", "image": {"html": "<img src=\"/docs/hero.svg\" alt=\"\" width=\"640\" height=\"580\" />"}, "actions": [{"text": "Installer la CLI", "link": "/docs/fr/install/", "variant": "primary"}, {"text": "Configurer la CI", "link": "/docs/fr/ci/", "variant": "secondary"}]}
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+<CardGrid>
+<LinkCard title="Authentification et Access" href="/docs/fr/auth/" />
+<LinkCard title="Lire, injecter et exécuter" href="/docs/fr/commands/" />
+<LinkCard title="Migrer depuis op" href="/docs/fr/migration/" />
+<LinkCard title="Auto-hébergement" href="/docs/fr/hosting/" />
+<LinkCard title="Mise à niveau et retour arrière" href="/docs/fr/upgrade/" />
+<LinkCard title="Modèle de sécurité" href="/docs/fr/security/" />
+</CardGrid>
+
+<nav class="sp-languages" aria-label="Language">
+  <a href="/docs/" lang="en">English</a>
+  <a href="/docs/es/" lang="es">Español</a>
+  <a href="/docs/zh-tw/" lang="zh-TW">繁體中文</a>
+  <a href="/docs/fr/" lang="fr">Français</a>
+  <a href="/docs/de/" lang="de">Deutsch</a>
+</nav>

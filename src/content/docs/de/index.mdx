@@ -1,0 +1,25 @@
+---
+title: "Super Password"
+description: "Speichere Zugangsdaten in verschlüsselten Tresoren. Übergib jedem Job per CLI die benötigten Werte."
+template: "splash"
+hero: {"title": "Super Password", "tagline": "Speichere Zugangsdaten in verschlüsselten Tresoren. Übergib jedem Job per CLI die benötigten Werte.", "image": {"html": "<img src=\"/docs/hero.svg\" alt=\"\" width=\"640\" height=\"580\" />"}, "actions": [{"text": "CLI installieren", "link": "/docs/de/install/", "variant": "primary"}, {"text": "CI einrichten", "link": "/docs/de/ci/", "variant": "secondary"}]}
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+<CardGrid>
+<LinkCard title="Authentifizierung und Access" href="/docs/de/auth/" />
+<LinkCard title="Lesen, einfügen und ausführen" href="/docs/de/commands/" />
+<LinkCard title="Von op migrieren" href="/docs/de/migration/" />
+<LinkCard title="Server selbst betreiben" href="/docs/de/hosting/" />
+<LinkCard title="Upgrade und Rollback" href="/docs/de/upgrade/" />
+<LinkCard title="Sicherheitsmodell" href="/docs/de/security/" />
+</CardGrid>
+
+<nav class="sp-languages" aria-label="Language">
+  <a href="/docs/" lang="en">English</a>
+  <a href="/docs/es/" lang="es">Español</a>
+  <a href="/docs/zh-tw/" lang="zh-TW">繁體中文</a>
+  <a href="/docs/fr/" lang="fr">Français</a>
+  <a href="/docs/de/" lang="de">Deutsch</a>
+</nav>

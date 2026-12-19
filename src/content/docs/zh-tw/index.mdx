@@ -1,0 +1,25 @@
+---
+title: "Super Password"
+description: "將憑證存放於加密保險庫，透過 CLI 把所需的欄位傳給每個工作。"
+template: "splash"
+hero: {"title": "Super Password", "tagline": "將憑證存放於加密保險庫，透過 CLI 把所需的欄位傳給每個工作。", "image": {"html": "<img src=\"/docs/hero.svg\" alt=\"\" width=\"640\" height=\"580\" />"}, "actions": [{"text": "安裝 CLI", "link": "/docs/zh-tw/install/", "variant": "primary"}, {"text": "設定 CI", "link": "/docs/zh-tw/ci/", "variant": "secondary"}]}
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+<CardGrid>
+<LinkCard title="身分驗證與 Access" href="/docs/zh-tw/auth/" />
+<LinkCard title="讀取、注入與執行" href="/docs/zh-tw/commands/" />
+<LinkCard title="從 op 遷移" href="/docs/zh-tw/migration/" />
+<LinkCard title="自架伺服器" href="/docs/zh-tw/hosting/" />
+<LinkCard title="升級與回復舊版" href="/docs/zh-tw/upgrade/" />
+<LinkCard title="安全模型" href="/docs/zh-tw/security/" />
+</CardGrid>
+
+<nav class="sp-languages" aria-label="Language">
+  <a href="/docs/" lang="en">English</a>
+  <a href="/docs/es/" lang="es">Español</a>
+  <a href="/docs/zh-tw/" lang="zh-TW">繁體中文</a>
+  <a href="/docs/fr/" lang="fr">Français</a>
+  <a href="/docs/de/" lang="de">Deutsch</a>
+</nav>

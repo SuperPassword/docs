@@ -1,0 +1,40 @@
+name: Publish documentation
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: docs-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build static documentation
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run build
+      - name: Publish the verified static tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d "$RUNNER_TEMP/docs.XXXXXXXX")
+          git -c credential.helper='!gh auth git-credential' clone --depth=1 --branch gh-pages "https://github.com/$GITHUB_REPOSITORY.git" "$out"
+          rsync -a --delete --exclude=.git/ dist/ "$out/"
+          cd "$out"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish documentation from $GITHUB_SHA"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:gh-pages
+          # GITHUB_TOKEN pushes do not trigger a Pages branch build automatically.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
